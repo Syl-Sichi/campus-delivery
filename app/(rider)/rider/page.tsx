@@ -7,6 +7,7 @@ import { formatCurrency, getOrderStatusLabel, getOrderStatusColor } from "@/lib/
 import { format } from "date-fns";
 import { RiderAcceptButton } from "@/components/rider-accept-button";
 import { RiderStatusToggle } from "@/components/rider-status-toggle";
+import { AutoRefresh } from "@/components/auto-refresh";
 
 export default async function RiderAvailablePage() {
   const session = await auth();
@@ -18,7 +19,6 @@ export default async function RiderAvailablePage() {
 
   if (!rider) redirect("/dashboard");
 
-  // Orders ready for pickup that have no rider yet
   const availableOrders = await db.order.findMany({
     where: {
       status: "READY_FOR_PICKUP",
@@ -35,6 +35,8 @@ export default async function RiderAvailablePage() {
 
   return (
     <div className="space-y-6">
+      <AutoRefresh intervalMs={12000} />
+
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Available Deliveries</h1>
         <RiderStatusToggle currentStatus={rider.status} />

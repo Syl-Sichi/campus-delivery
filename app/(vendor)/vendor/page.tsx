@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { formatCurrency, getOrderStatusLabel, getOrderStatusColor } from "@/lib/utils";
 import { format } from "date-fns";
 import { VendorOrderActions } from "@/components/vendor-order-actions";
+import { AutoRefresh } from "@/components/auto-refresh";
 
 export default async function VendorDashboard() {
   const session = await auth();
@@ -42,6 +43,8 @@ export default async function VendorDashboard() {
 
   return (
     <div className="space-y-6">
+      <AutoRefresh intervalMs={15000} />
+
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">{vendor.name}</h1>
@@ -55,7 +58,6 @@ export default async function VendorDashboard() {
         </div>
       </div>
 
-      {/* Stats */}
       <div className="grid grid-cols-2 gap-4">
         <Card>
           <CardHeader className="pb-2">
@@ -75,7 +77,6 @@ export default async function VendorDashboard() {
         </Card>
       </div>
 
-      {/* Active Orders */}
       <section>
         <h2 className="text-lg font-semibold mb-3">Active Orders ({orders.length})</h2>
 
