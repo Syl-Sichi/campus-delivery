@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { Button } from "@/components/ui/button";
-import { Bike, Home, ShoppingBag, ClipboardList, User, LogOut } from "lucide-react";
+import { Bike, Home, ShoppingBag, ClipboardList, User, LogOut, Map } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface CustomerNavProps {
@@ -19,6 +19,7 @@ export function CustomerNav({ user }: CustomerNavProps) {
 
   const links = [
     { href: "/customer", label: "Home", icon: Home },
+    { href: "/customer/map", label: "Map", icon: Map },
     { href: "/customer/orders", label: "Orders", icon: ClipboardList },
     { href: "/customer/cart", label: "Cart", icon: ShoppingBag },
     { href: "/customer/profile", label: "Profile", icon: User },
